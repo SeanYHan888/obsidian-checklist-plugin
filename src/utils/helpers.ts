@@ -1,6 +1,7 @@
 import {CachedMetadata, parseFrontMatterTags, TFile, Vault} from 'obsidian'
 
 import {LOCAL_SORT_OPT} from '../constants'
+export {todoLineIsChecked} from './task-status'
 
 import type {SortDirection, TagMeta, LinkMeta, KeysOfType} from 'src/_types'
 export const isMacOS = () => window.navigator.userAgent.includes('Macintosh')
@@ -54,8 +55,6 @@ export const extractTextFromTodoLine = (line: string) =>
   /^(\s|\>)*([\-\*]|[0-9]+\.)\s\[(.{1})\]\s{1,4}(\S{1}.*)$/.exec(line)?.[4]
 export const getIndentationSpacesFromTodoLine = (line: string) =>
   /^(\s*)([\-\*]|[0-9]+\.)\s\[(.{1})\]\s{1,4}(\S+)/.exec(line)?.[1]?.length ?? 0
-export const todoLineIsChecked = (line: string) =>
-  /^(\s|\>)*([\-\*]|[0-9]+\.)\s\[(\S{1})\]/.test(line)
 export const getFileLabelFromName = (filename: string) =>
   /^(.+)\.md$/.exec(filename)?.[1]
 
